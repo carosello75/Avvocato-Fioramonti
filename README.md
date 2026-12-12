@@ -91,3 +91,16 @@ Dopo la messa online: Google Search Console → inviare `https://avvocatofioramo
 
 - Creare la **scheda Google Business Profile** dello studio: oggi lo studio non compare su Google Maps.
 - Iscriversi agli elenchi di avvocati più usati, con indirizzo e telefono identici a quelli del sito.
+
+## Anteprima per il cliente (GitHub Pages)
+
+GitHub Pages pubblica solo file statici, quindi l'anteprima è una versione esportata del sito.
+Lì l'assistente funziona in modalità guidata e il modulo contatti è disattivato, con un avviso.
+
+```bash
+python tools/esporta_statico.py          # crea la cartella _anteprima/
+```
+
+Poi si pubblica il contenuto di `_anteprima/` nel ramo `gh-pages`. Su GitHub, in Settings → Pages,
+la sorgente deve essere *Deploy from a branch*, con ramo `gh-pages` e cartella `/ (root)`.
+Indirizzo: https://carosello75.github.io/Avvocato-Fioramonti/

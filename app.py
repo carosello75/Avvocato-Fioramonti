@@ -109,6 +109,7 @@ def contesto():
         "anni_attivita": date.today().year - STUDIO["attivo_dal"],
         "v": VERSIONE, "immagine": immagine,
         "ai_attiva": assistente.ai_attiva(),
+        "statico": app.config.get("STATICO", False),
         "canonical": STUDIO["sito"] + request.path.rstrip("/") if request.path != "/" else STUDIO["sito"] + "/",
     }
 

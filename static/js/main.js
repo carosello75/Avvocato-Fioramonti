@@ -26,6 +26,28 @@
   const form = box.querySelector(".assistente__form");
   const input = form.querySelector("input");
   const storia = [];
+  const api = box.dataset.api || "/api/assistente";
+  let datiStatici = null;
+
+  // Versione statica (anteprima su GitHub Pages): stesse risposte guidate, calcolate nel browser
+  const normalizza = (t) => t.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ");
+  async function caricaStatico() {
+    if (!datiStatici) datiStatici = await (await fetch(box.dataset.statico)).json();
+    return datiStatici;
+  }
+  async function chiedi(percorso, corpo) {
+    if (box.dataset.statico) {
+      const d = await caricaStatico();
+      if (!corpo) return d.avvio;
+      const testo = normalizza(corpo.messaggio);
+      const regola = d.regole.find((r) => r.parole.some((p) => testo.includes(p)));
+      return regola ? regola.risposta : d.predefinita;
+    }
+    const r = await fetch(api + percorso, corpo ? {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo),
+    } : undefined);
+    return r.json();
+  }
   let avviato = false;
   let inAttesa = false;
 
@@ -84,8 +106,7 @@
     if (avviato) return;
     avviato = true;
     try {
-      const r = await fetch("/api/assistente/avvio");
-      const d = await r.json();
+      const d = await chiedi("/avvio");
       aggiungi(d.avviso, "avviso");
       aggiungi(d.risposta, "assistente");
       storia.push({ ruolo: "assistente", testo: d.risposta });
@@ -104,12 +125,7 @@
     input.value = "";
     const attesa = aggiungi("Sto scrivendo…", "assistente msg--attesa");
     try {
-      const r = await fetch("/api/assistente", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messaggio: testo, storia: storia.slice(-6) }),
-      });
-      const d = await r.json();
+      const d = await chiedi("", { messaggio: testo, storia: storia.slice(-6) });
       attesa.remove();
       aggiungi(d.risposta, "assistente", d);
       storia.push({ ruolo: "utente", testo: testo }, { ruolo: "assistente", testo: d.risposta });

@@ -57,5 +57,10 @@
     <label for="privacy">Ho letto la <a href="{{ url_for('privacy') }}">privacy policy</a> e acconsento al trattamento dei dati per ricevere risposta.</label>
     {% if errori.privacy %}<p class="campo__errore" id="e-privacy">{{ errori.privacy }}</p>{% endif %}
   </div>
+  {% if statico %}
+  <p class="avviso">Anteprima del sito: il modulo sarà attivo sulla versione definitiva. Nel frattempo potete chiamare il {{ S.telefono_visibile }}.</p>
+  <button class="bottone bottone--blu" type="submit" disabled>Invia la richiesta</button>
+  {% else %}
   <button class="bottone bottone--blu" type="submit">Invia la richiesta</button>
+  {% endif %}
 </form>
