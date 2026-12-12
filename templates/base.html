@@ -16,6 +16,7 @@
 <meta property="og:image" content="{{ S.sito }}{{ url_for('static', filename='img/og-cover.png') }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
 <link rel="preload" href="{{ url_for('static', filename='fonts/spectral-latin-500-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ url_for('static', filename='fonts/source-sans-3-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=v) }}">
@@ -28,7 +29,7 @@
 <header class="testata">
   <div class="contenitore testata__riga">
     <a class="marchio" href="{{ url_for('home') }}" aria-label="{{ S.avvocato }}, torna alla home">
-      <span class="marchio__sigla" aria-hidden="true">LF</span>
+      <img class="marchio__logo" src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="52" height="52">
       <span class="marchio__testo">
         <span class="marchio__nome">{{ S.avvocato }}</span>
         <span class="marchio__sotto">Studio legale a Roma</span>
@@ -55,12 +56,15 @@
 
 <footer class="piede">
   <div class="contenitore piede__griglia">
-    <div>
+    <div class="piede__studio">
+      <img class="piede__logo" src="{{ url_for('static', filename='img/logo.svg') }}" alt="Logo dello studio" width="112" height="112" loading="lazy">
+      <div>
       <p class="piede__nome">{{ S.avvocato }}</p>
       <p>Avvocato iscritto all'{{ S.ordine }}{% if S.numero_albo %}, n. {{ S.numero_albo }}{% endif %}</p>
       <address>
         {{ S.indirizzo }}<br>{{ S.cap }} {{ S.citta }} ({{ S.provincia }})
       </address>
+      </div>
     </div>
     <div>
       <p class="piede__titolo">Contatti</p>

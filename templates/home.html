@@ -18,18 +18,11 @@
       <p class="copertina__ordine">Iscritto all'{{ S.ordine }}</p>
     </div>
     {% set foto = immagine('lorenzo-studio') %}
-    <figure class="copertina__foto{% if not foto %} copertina__foto--targa{% endif %}">
+    <figure class="copertina__foto{% if not foto %} copertina__foto--sigillo{% endif %}">
       {% if foto %}
         <img src="{{ foto }}" alt="L'avvocato Lorenzo Fioramonti nel suo studio" width="560" height="700" fetchpriority="high">
       {% else %}
-        <div class="targa" role="img" aria-label="Targa dello studio: {{ S.avvocato }}, {{ S.indirizzo }}">
-          <span class="targa__vite" aria-hidden="true"></span><span class="targa__vite" aria-hidden="true"></span>
-          <span class="targa__vite" aria-hidden="true"></span><span class="targa__vite" aria-hidden="true"></span>
-          <span class="targa__titolo">Studio Legale</span>
-          <span class="targa__nome">Avv. Lorenzo<br>Fioramonti</span>
-          <span class="targa__riga" aria-hidden="true"></span>
-          <span class="targa__indirizzo">{{ S.indirizzo }}<br>{{ S.cap }} Roma</span>
-        </div>
+        <img class="copertina__sigillo" src="{{ url_for('static', filename='img/logo.svg') }}" alt="Logo dello Studio Legale Avv. Lorenzo Fioramonti" width="420" height="420" fetchpriority="high">
       {% endif %}
     </figure>
   </div>
@@ -64,7 +57,15 @@
       {% if ritratto %}
         <img src="{{ ritratto }}" alt="Ritratto dell'avvocato Lorenzo Fioramonti" width="520" height="640" loading="lazy">
       {% else %}
-        <span aria-hidden="true">LF</span>
+          <div class="targa" role="img" aria-label="Targa dello studio: {{ S.avvocato }}, {{ S.indirizzo }}">
+          <span class="targa__vite" aria-hidden="true"></span><span class="targa__vite" aria-hidden="true"></span>
+          <span class="targa__vite" aria-hidden="true"></span><span class="targa__vite" aria-hidden="true"></span>
+          <span class="targa__titolo">Studio Legale</span>
+          <span class="targa__nome">Avv. Lorenzo<br>Fioramonti</span>
+          <span class="targa__riga" aria-hidden="true"></span>
+          <span class="targa__indirizzo">{{ S.indirizzo }}<br>{{ S.cap }} Roma</span>
+        </div>
+
       {% endif %}
     </figure>
     <div class="studio__testo">
