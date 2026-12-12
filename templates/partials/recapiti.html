@@ -1,0 +1,24 @@
+<ul class="recapiti">
+  <li>
+    <span class="recapiti__etichetta">Telefono</span>
+    <a href="tel:{{ S.telefono }}">{{ S.telefono_visibile }}</a>
+  </li>
+  <li>
+    <span class="recapiti__etichetta">WhatsApp</span>
+    <a href="https://wa.me/{{ S.whatsapp }}" target="_blank" rel="noopener">Scrivi su WhatsApp</a>
+  </li>
+  <li>
+    <span class="recapiti__etichetta">Email</span>
+    <a href="mailto:{{ S.email }}">{{ S.email | replace("@", "@<wbr>") | safe }}</a>
+  </li>
+  {% if S.pec %}
+  <li>
+    <span class="recapiti__etichetta">PEC</span>
+    <a href="mailto:{{ S.pec }}">{{ S.pec }}</a>
+  </li>
+  {% endif %}
+  <li>
+    <span class="recapiti__etichetta">Studio</span>
+    <a href="{{ S.mappa_url }}" target="_blank" rel="noopener">{{ S.indirizzo }}, {{ S.cap }} Roma</a>
+  </li>
+</ul>

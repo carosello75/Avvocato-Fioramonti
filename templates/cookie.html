@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Cookie policy – {{ S.avvocato }}{% endblock %}
+{% block description %}Il sito dello studio legale dell'Avv. Lorenzo Fioramonti non usa cookie di profilazione né di statistica.{% endblock %}
+
+{% block content %}
+<header class="intestazione intestazione--articolo">
+  <div class="contenitore contenitore--testo">
+    <h1>Cookie policy</h1>
+    <p class="intestazione__meta">Ultimo aggiornamento: {{ aggiornata | data_it }}.</p>
+  </div>
+</header>
+<div class="contenitore contenitore--testo testo-lungo">
+  <h2>Questo sito non usa cookie</h2>
+  <p>Il sito non installa cookie di profilazione, di marketing o di statistica, e non carica servizi di terze parti
+    (font, mappe, video, pulsanti social o sistemi di analisi). Per questo non compare alcun banner per il consenso.</p>
+  <p>Il modulo di contatto e l'assistente virtuale funzionano senza cookie: la protezione contro lo spam usa un codice
+    temporaneo inserito nella pagina, che non viene salvato sul vostro dispositivo.</p>
+
+  <h2>Collegamenti esterni</h2>
+  <p>Se cliccate i collegamenti a WhatsApp o a Google Maps, aprite un servizio esterno che può usare i propri cookie,
+    secondo le proprie informative. Il sito non trasmette a questi servizi alcun dato prima del vostro clic.</p>
+
+  <h2>Come gestire i cookie nel browser</h2>
+  <p>Potete in ogni caso cancellare o bloccare i cookie dalle impostazioni del vostro browser.</p>
+
+  <p>Per qualsiasi domanda: <a href="mailto:{{ S.email_privacy }}">{{ S.email_privacy }}</a>. Vedi anche la
+    <a href="{{ url_for('privacy') }}">privacy policy</a>.</p>
+</div>
+{% endblock %}

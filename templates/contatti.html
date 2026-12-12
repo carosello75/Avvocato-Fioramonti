@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Contatti – {{ S.avvocato }}, avvocato a Roma{% endblock %}
+{% block description %}Contatta lo studio dell'Avv. Lorenzo Fioramonti: Viale delle Provincie 184, Roma. Telefono e WhatsApp {{ S.telefono_visibile }}. Consulenze anche online.{% endblock %}
+
+{% block content %}
+<section class="intestazione">
+  <img class="intestazione__palazzo" src="{{ url_for('static', filename='img/palazzo-giustizia.svg') }}" alt="" width="1600" height="640">
+  <div class="contenitore">
+    <h1>Contatti</h1>
+    <p>Si riceve su appuntamento, in studio o online.</p>
+  </div>
+</section>
+<div class="contenitore sezione contatti">
+  <div class="contatti__info">
+    <h2>Come raggiungere lo studio</h2>
+    <p>{{ S.indirizzo }}, {{ S.cap }} Roma. {{ S.zona }}. {{ S.note_sede }}</p>
+    {% include "partials/recapiti.html" %}
+  </div>
+  {% include "partials/modulo.html" %}
+</div>
+{% endblock %}

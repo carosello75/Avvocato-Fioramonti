@@ -1,0 +1,27 @@
+<div class="assistente" data-assistente
+     data-tel="tel:{{ S.telefono }}"
+     data-whatsapp="https://wa.me/{{ S.whatsapp }}"
+     data-contatti="{{ url_for('contatti') }}">
+  <button class="assistente__apri" type="button" aria-expanded="false" aria-controls="assistente-pannello">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
+    <span>Domande? Chiedi all'assistente</span>
+  </button>
+  <section class="assistente__pannello" id="assistente-pannello" role="dialog" aria-modal="false" aria-labelledby="assistente-titolo" hidden>
+    <header class="assistente__testa">
+      <div>
+        <h2 id="assistente-titolo">Assistente virtuale</h2>
+        <p>Informazioni sullo studio{% if not ai_attiva %} · risposte automatiche{% endif %}</p>
+      </div>
+      <button class="assistente__chiudi" type="button" aria-label="Chiudi l'assistente">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="assistente__messaggi" aria-live="polite"></div>
+    <div class="assistente__suggerimenti"></div>
+    <form class="assistente__form">
+      <label class="nascosto" for="assistente-input">Scrivi la tua domanda</label>
+      <input id="assistente-input" name="messaggio" type="text" maxlength="500" autocomplete="off" placeholder="Scrivi la tua domanda">
+      <button type="submit" class="bottone bottone--blu">Invia</button>
+    </form>
+  </section>
+</div>

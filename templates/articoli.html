@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Articoli e guide legali – {{ S.avvocato }}{% endblock %}
+{% block description %}Guide pratiche su risarcimento del danno, costi della consulenza, infortunio sul lavoro e consulenza legale online, a cura dell'Avv. Lorenzo Fioramonti.{% endblock %}
+
+{% block content %}
+<section class="intestazione">
+  <img class="intestazione__palazzo" src="{{ url_for('static', filename='img/palazzo-giustizia.svg') }}" alt="" width="1600" height="640">
+  <div class="contenitore">
+    <h1>Articoli</h1>
+    <p>Guide brevi per orientarsi prima di parlare con un avvocato.</p>
+  </div>
+</section>
+<div class="contenitore sezione">
+  <div class="elenco-articoli">
+    {% for a in articoli %}{% include "partials/scheda_articolo.html" %}{% endfor %}
+  </div>
+</div>
+{% endblock %}

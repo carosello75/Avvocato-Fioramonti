@@ -1,0 +1,61 @@
+<form class="modulo" id="modulo" method="post" action="{{ url_for('contatti') }}#modulo" novalidate>
+  <h3 class="modulo__titolo">Scrivi allo studio</h3>
+  {% if inviato %}
+    <div class="avviso avviso--ok" role="status">
+      <p><strong>Richiesta inviata.</strong> Lo studio vi risponderà al più presto all'indirizzo email indicato.
+        Per questioni urgenti telefonate al {{ S.telefono_visibile }}.</p>
+    </div>
+  {% endif %}
+  {% if errori.generale %}
+    <div class="avviso avviso--errore" role="alert"><p>{{ errori.generale }}</p></div>
+  {% endif %}
+
+  <input type="hidden" name="token" value="{{ token }}">
+  <div class="esca" aria-hidden="true">
+    <label for="sito_web">Non compilare questo campo</label>
+    <input id="sito_web" name="sito_web" type="text" tabindex="-1" autocomplete="off">
+  </div>
+
+  <div class="campo{% if errori.nome %} campo--errore{% endif %}">
+    <label for="nome">Nome e cognome</label>
+    <input id="nome" name="nome" type="text" autocomplete="name" required value="{{ form.nome or '' }}"
+           {% if errori.nome %}aria-invalid="true" aria-describedby="e-nome"{% endif %}>
+    {% if errori.nome %}<p class="campo__errore" id="e-nome">{{ errori.nome }}</p>{% endif %}
+  </div>
+  <div class="campi-due">
+    <div class="campo{% if errori.email %} campo--errore{% endif %}">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required value="{{ form.email or '' }}"
+             {% if errori.email %}aria-invalid="true" aria-describedby="e-email"{% endif %}>
+      {% if errori.email %}<p class="campo__errore" id="e-email">{{ errori.email }}</p>{% endif %}
+    </div>
+    <div class="campo{% if errori.telefono %} campo--errore{% endif %}">
+      <label for="telefono">Telefono <span class="tenue">(facoltativo)</span></label>
+      <input id="telefono" name="telefono" type="tel" autocomplete="tel" value="{{ form.telefono or '' }}"
+             {% if errori.telefono %}aria-invalid="true" aria-describedby="e-telefono"{% endif %}>
+      {% if errori.telefono %}<p class="campo__errore" id="e-telefono">{{ errori.telefono }}</p>{% endif %}
+    </div>
+  </div>
+  <div class="campo">
+    <label for="materia">Argomento</label>
+    <select id="materia" name="materia">
+      {% for m in (materie or ["Diritto civile", "Diritto penale", "Risarcimento del danno", "Infortunio sul lavoro", "Diritto di famiglia", "Successioni", "Altro"]) %}
+      <option {% if form.materia == m %}selected{% endif %}>{{ m }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="campo{% if errori.messaggio %} campo--errore{% endif %}">
+    <label for="messaggio">Descrivete brevemente la questione</label>
+    <textarea id="messaggio" name="messaggio" rows="5" maxlength="4000" required
+              {% if errori.messaggio %}aria-invalid="true" aria-describedby="e-messaggio"{% endif %}>{{ form.messaggio or '' }}</textarea>
+    <p class="campo__aiuto">Non serve inserire dati sensibili: i dettagli si approfondiscono nel colloquio.</p>
+    {% if errori.messaggio %}<p class="campo__errore" id="e-messaggio">{{ errori.messaggio }}</p>{% endif %}
+  </div>
+  <div class="campo campo--spunta{% if errori.privacy %} campo--errore{% endif %}">
+    <input id="privacy" name="privacy" type="checkbox" value="1" {% if form.privacy %}checked{% endif %}
+           {% if errori.privacy %}aria-invalid="true" aria-describedby="e-privacy"{% endif %}>
+    <label for="privacy">Ho letto la <a href="{{ url_for('privacy') }}">privacy policy</a> e acconsento al trattamento dei dati per ricevere risposta.</label>
+    {% if errori.privacy %}<p class="campo__errore" id="e-privacy">{{ errori.privacy }}</p>{% endif %}
+  </div>
+  <button class="bottone bottone--blu" type="submit">Invia la richiesta</button>
+</form>

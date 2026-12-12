@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.sql
+*.sql.gz
+.DS_Store
+instance/
+tmp/

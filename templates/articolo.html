@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ a.titolo }} – {{ S.avvocato }}{% endblock %}
+{% block description %}{{ a.descrizione }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": a.titolo,
+  "description": a.descrizione,
+  "datePublished": a.data.isoformat(),
+  "dateModified": a.aggiornato.isoformat(),
+  "inLanguage": "it-IT",
+  "author": {"@type": "Person", "name": S.avvocato},
+  "publisher": {"@id": S.sito ~ "/#studio"},
+  "mainEntityOfPage": canonical
+} | tojson }}
+</script>
+{% endblock %}
+
+{% block content %}
+<article>
+  <header class="intestazione intestazione--articolo">
+    <div class="contenitore contenitore--testo">
+      <p class="briciole"><a href="{{ url_for('elenco_articoli') }}">Articoli</a>{% if area %} / <a href="{{ url_for('servizi') }}#{{ area.slug }}">{{ area.titolo }}</a>{% endif %}</p>
+      <h1>{{ a.titolo }}</h1>
+      <p class="intestazione__meta">{{ S.avvocato }}, aggiornato il <time datetime="{{ a.aggiornato.isoformat() }}">{{ a.aggiornato | data_it }}</time>. Lettura {{ a.minuti }} minuti.</p>
+    </div>
+  </header>
+  <div class="contenitore contenitore--testo testo-lungo">
+    {{ a.html | safe }}
+  </div>
+  <aside class="contenitore contenitore--testo">
+    <div class="riquadro-contatto">
+      <h2>Volete un parere sul vostro caso?</h2>
+      <p>Il primo passo è un colloquio, in studio o online. Prima di iniziare ricevete un preventivo scritto.</p>
+      <div class="azioni">
+        <a class="bottone bottone--blu" href="{{ url_for('contatti') }}">Richiedi una consulenza</a>
+        <a class="bottone bottone--chiaro" href="tel:{{ S.telefono }}">Chiama {{ S.telefono_visibile }}</a>
+      </div>
+    </div>
+  </aside>
+</article>
+
+{% if altri %}
+<section class="sezione sezione--pietra" aria-labelledby="t-altri">
+  <div class="contenitore">
+    <h2 id="t-altri">Altri articoli</h2>
+    <div class="elenco-articoli">
+      {% for a in altri %}{% include "partials/scheda_articolo.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

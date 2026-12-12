@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Pagina non trovata – {{ S.avvocato }}{% endblock %}
+{% block content %}
+<section class="intestazione">
+  <div class="contenitore">
+    <h1>Questa pagina non esiste</h1>
+    <p>L'indirizzo potrebbe essere cambiato con il nuovo sito. Potete ripartire da qui:</p>
+    <div class="azioni">
+      <a class="bottone bottone--oro" href="{{ url_for('home') }}">Torna alla home</a>
+      <a class="bottone bottone--linea" href="{{ url_for('servizi') }}">Vedi i servizi</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

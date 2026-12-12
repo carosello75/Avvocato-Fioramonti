@@ -1,0 +1,5 @@
+<article class="scheda">
+  <p class="scheda__data"><time datetime="{{ a.data.isoformat() }}">{{ a.data | data_it }}</time>, lettura {{ a.minuti }} min</p>
+  <h3><a href="{{ url_for('articolo', slug=a.slug) }}">{{ a.titolo }}</a></h3>
+  <p>{{ a.descrizione }}</p>
+</article>

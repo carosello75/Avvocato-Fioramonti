@@ -1,0 +1,28 @@
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": S.sito ~ "/#studio",
+  "name": S.studio,
+  "url": S.sito ~ "/",
+  "telephone": S.telefono,
+  "email": S.email,
+  "image": S.sito ~ url_for('static', filename='img/og-cover.png'),
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": S.indirizzo,
+    "postalCode": S.cap,
+    "addressLocality": S.citta,
+    "addressRegion": S.provincia,
+    "addressCountry": "IT"
+  },
+  "areaServed": {"@type": "City", "name": "Roma"},
+  "knowsAbout": AREE | map(attribute='titolo') | list,
+  "employee": {
+    "@type": "Person",
+    "name": S.nome_breve,
+    "jobTitle": "Avvocato",
+    "memberOf": {"@type": "Organization", "name": S.ordine}
+  }
+} | tojson }}
+</script>

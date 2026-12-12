@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}{{ S.avvocato }} – Avvocato a Roma, Viale delle Provincie{% endblock %}
+
+{% block content %}
+<section class="copertina">
+  <img class="copertina__palazzo" src="{{ url_for('static', filename='img/palazzo-giustizia.svg') }}" alt="" width="1600" height="640">
+  <div class="contenitore copertina__griglia">
+    <div class="copertina__testo">
+      <p class="copertina__luogo">Studio legale a Roma, dal {{ S.attivo_dal }}</p>
+      <h1>{{ S.avvocato }}</h1>
+      <p class="copertina__intro">Assistenza a privati e famiglie in diritto civile, penale, di famiglia,
+        successioni e risarcimento del danno. Si riceve in studio a Viale delle Provincie, con consulenze
+        anche online.</p>
+      <div class="azioni">
+        <a class="bottone bottone--oro" href="#contatti">Richiedi una consulenza</a>
+        <a class="bottone bottone--linea" href="tel:{{ S.telefono }}">Chiama {{ S.telefono_visibile }}</a>
+      </div>
+      <p class="copertina__ordine">Iscritto all'{{ S.ordine }}</p>
+    </div>
+    {% set foto = immagine('lorenzo-studio') %}
+    <figure class="copertina__foto{% if not foto %} copertina__foto--targa{% endif %}">
+      {% if foto %}
+        <img src="{{ foto }}" alt="L'avvocato Lorenzo Fioramonti nel suo studio" width="560" height="700" fetchpriority="high">
+      {% else %}
+        <div class="targa" role="img" aria-label="Targa dello studio: {{ S.avvocato }}, {{ S.indirizzo }}">
+          <span class="targa__vite" aria-hidden="true"></span><span class="targa__vite" aria-hidden="true"></span>
+          <span class="targa__vite" aria-hidden="true"></span><span class="targa__vite" aria-hidden="true"></span>
+          <span class="targa__titolo">Studio Legale</span>
+          <span class="targa__nome">Avv. Lorenzo<br>Fioramonti</span>
+          <span class="targa__riga" aria-hidden="true"></span>
+          <span class="targa__indirizzo">{{ S.indirizzo }}<br>{{ S.cap }} Roma</span>
+        </div>
+      {% endif %}
+    </figure>
+  </div>
+</section>
+
+<section class="sezione" id="competenze" aria-labelledby="t-competenze">
+  <div class="contenitore">
+    <div class="sezione__testa">
+      <h2 id="t-competenze">Aree di competenza</h2>
+      <p>Le materie di cui si occupa lo studio. Per ogni area trovate il dettaglio nella pagina dei servizi.</p>
+    </div>
+    <ul class="aree">
+      {% for a in AREE %}
+      <li class="area">
+        <h3><a href="{{ url_for('servizi') }}#{{ a.slug }}">{{ a.titolo }}</a></h3>
+        <p>{{ a.breve }}</p>
+      </li>
+      {% endfor %}
+      <li class="area area--invito">
+        <h3>Non trovate la vostra questione?</h3>
+        <p>Scrivete o telefonate: vi dico subito se posso seguirla io.</p>
+        <a class="collegamento" href="#contatti">Contatta lo studio</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sezione sezione--pietra" id="studio" aria-labelledby="t-studio">
+  <div class="contenitore studio">
+    {% set ritratto = immagine('lorenzo-ritratto') %}
+    <figure class="studio__foto{% if not ritratto %} studio__foto--vuota{% endif %}">
+      {% if ritratto %}
+        <img src="{{ ritratto }}" alt="Ritratto dell'avvocato Lorenzo Fioramonti" width="520" height="640" loading="lazy">
+      {% else %}
+        <span aria-hidden="true">LF</span>
+      {% endif %}
+    </figure>
+    <div class="studio__testo">
+      <h2 id="t-studio">Il mio studio</h2>
+      <p class="grande">Esercito a Roma dal {{ S.attivo_dal }}. Seguo personalmente ogni pratica, dal primo
+        colloquio fino alla conclusione.</p>
+      <p>Il mio lavoro si basa su tre impegni: spiegare con chiarezza come stanno le cose, dire in anticipo
+        quanto costerà, tenere informato il cliente a ogni passaggio. Quando una questione si può chiudere con
+        un accordo, lo cerco; quando serve il giudizio, lo preparo con cura.</p>
+      <dl class="dati">
+        <div><dt>Sede</dt><dd>{{ S.indirizzo }}, {{ S.cap }} Roma<br><span class="tenue">{{ S.zona }}. {{ S.note_sede }}</span></dd></div>
+        <div><dt>Ricevimento</dt><dd>Su appuntamento, in studio o online</dd></div>
+        <div><dt>Iscrizione</dt><dd>{{ S.ordine }}{% if S.numero_albo %}, n. {{ S.numero_albo }}{% endif %}</dd></div>
+      </dl>
+      <a class="collegamento" href="{{ S.mappa_url }}" target="_blank" rel="noopener">Apri l'indirizzo su Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<section class="sezione" id="consulenza" aria-labelledby="t-consulenza">
+  <div class="contenitore">
+    <div class="sezione__testa">
+      <h2 id="t-consulenza">Consulenza legale a Roma e avvocato online</h2>
+      <p>Le richieste più frequenti, con una guida per orientarsi prima del primo colloquio.</p>
+    </div>
+    <div class="guide">
+      <a class="guida" href="{{ url_for('articolo', slug='risarcimento-danno-roma') }}">
+        <h3>Risarcimento del danno</h3>
+        <p>Sinistri stradali, cadute, responsabilità civile e sanitaria: termini, documenti e quantificazione.</p>
+      </a>
+      <a class="guida" href="{{ url_for('articolo', slug='costi-consulenza-legale-roma') }}">
+        <h3>Costi della consulenza</h3>
+        <p>Da cosa dipende il compenso e cosa prevede la legge sul preventivo scritto.</p>
+      </a>
+      <a class="guida" href="{{ url_for('articolo', slug='infortunio-sul-lavoro-roma') }}">
+        <h3>Infortunio sul lavoro</h3>
+        <p>Cosa fare subito, cosa copre l'INAIL e quando si può chiedere il danno differenziale.</p>
+      </a>
+      <a class="guida" href="{{ url_for('articolo', slug='consulenza-legale-online') }}">
+        <h3>Avvocato online</h3>
+        <p>Consulenza per telefono o in videochiamata, con invio dei documenti via email o PEC.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sezione sezione--blu" aria-labelledby="t-metodo">
+  <div class="contenitore">
+    <div class="sezione__testa">
+      <h2 id="t-metodo">Come si lavora insieme</h2>
+    </div>
+    <ol class="passi">
+      <li><h3>Primo contatto</h3><p>Telefonate o scrivete descrivendo in breve la questione. Vi rispondo per fissare un colloquio.</p></li>
+      <li><h3>Colloquio e documenti</h3><p>Esaminiamo insieme i documenti, in studio o online, e vi spiego le strade possibili.</p></li>
+      <li><h3>Preventivo scritto</h3><p>Prima di iniziare ricevete il preventivo con attività, compenso e spese prevedibili.</p></li>
+      <li><h3>Aggiornamenti</h3><p>Vi informo a ogni passaggio importante, con spiegazioni chiare sugli sviluppi.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sezione" id="faq" aria-labelledby="t-faq">
+  <div class="contenitore contenitore--stretto">
+    <h2 id="t-faq">Domande frequenti</h2>
+    <div class="faq">
+      {% for f in faq %}
+      <details>
+        <summary>{{ f.d }}</summary>
+        <p>{{ f.r }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if articoli %}
+<section class="sezione sezione--pietra" aria-labelledby="t-articoli">
+  <div class="contenitore">
+    <div class="sezione__testa sezione__testa--riga">
+      <h2 id="t-articoli">Articoli</h2>
+      <a class="collegamento" href="{{ url_for('elenco_articoli') }}">Tutti gli articoli</a>
+    </div>
+    <div class="elenco-articoli">
+      {% for a in articoli %}{% include "partials/scheda_articolo.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="sezione" id="contatti" aria-labelledby="t-contatti">
+  <div class="contenitore contatti">
+    <div class="contatti__info">
+      <h2 id="t-contatti">Contatti</h2>
+      <p>Per un primo colloquio potete telefonare, scrivere su WhatsApp o usare il modulo. Se avete
+        ricevuto un atto con una scadenza, indicatelo subito.</p>
+      {% include "partials/recapiti.html" %}
+    </div>
+    {% include "partials/modulo.html" %}
+  </div>
+</section>
+{% endblock %}

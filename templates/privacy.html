@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Privacy policy – {{ S.avvocato }}{% endblock %}
+{% block description %}Informativa sul trattamento dei dati personali dei visitatori del sito dello studio legale dell'Avv. Lorenzo Fioramonti.{% endblock %}
+
+{% block content %}
+<header class="intestazione intestazione--articolo">
+  <div class="contenitore contenitore--testo">
+    <h1>Privacy policy</h1>
+    <p class="intestazione__meta">Informativa ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR). Ultimo aggiornamento: {{ aggiornata | data_it }}.</p>
+  </div>
+</header>
+<div class="contenitore contenitore--testo testo-lungo">
+  <h2>1. Titolare del trattamento</h2>
+  <p>{{ S.avvocato }}, {{ S.indirizzo }}, {{ S.cap }} {{ S.citta }}{% if S.piva %}, P.IVA {{ S.piva }}{% endif %}.
+    Email: <a href="mailto:{{ S.email_privacy }}">{{ S.email_privacy }}</a>{% if S.pec %}, PEC: <a href="mailto:{{ S.pec }}">{{ S.pec }}</a>{% endif %}.
+    Telefono: {{ S.telefono_visibile }}.</p>
+
+  <h2>2. Quali dati trattiamo</h2>
+  <ul>
+    <li><strong>Dati inviati con il modulo di contatto</strong>: nome, email, telefono (facoltativo), argomento e testo del messaggio.</li>
+    <li><strong>Dati inviati con email, telefono o WhatsApp</strong>: i dati che scegliete di comunicare.</li>
+    <li><strong>Messaggi all'assistente virtuale</strong>: il testo delle domande, usato solo per generare la risposta.
+      {% if ai_attiva %}Le domande vengono elaborate da Anthropic PBC (Stati Uniti), che agisce come fornitore del servizio di intelligenza artificiale.{% else %}Le risposte sono generate dal sito stesso e le domande non vengono salvate né inviate a terzi.{% endif %}</li>
+    <li><strong>Dati tecnici di navigazione</strong>: indirizzo IP, data e ora, pagina richiesta e tipo di browser, registrati automaticamente dal server nei log tecnici.</li>
+  </ul>
+  <p>Vi chiediamo di non inserire nel modulo o nell'assistente dati sensibili (ad esempio dati sulla salute o su procedimenti penali): questi dettagli si approfondiscono nel colloquio con l'avvocato.</p>
+
+  <h2>3. Finalità e base giuridica</h2>
+  <ul>
+    <li><strong>Rispondere alle richieste</strong> e organizzare un primo colloquio: misure precontrattuali richieste dall'interessato (art. 6, par. 1, lett. b GDPR) e consenso espresso nel modulo (art. 6, par. 1, lett. a).</li>
+    <li><strong>Sicurezza del sito</strong> e prevenzione di abusi e spam: legittimo interesse del titolare (art. 6, par. 1, lett. f).</li>
+    <li><strong>Adempimenti di legge</strong> e obblighi deontologici, se nasce un incarico professionale: obbligo legale (art. 6, par. 1, lett. c).</li>
+  </ul>
+
+  <h2>4. Per quanto tempo conserviamo i dati</h2>
+  <ul>
+    <li>Richieste di contatto: fino a 24 mesi dalla risposta, se non nasce un incarico.</li>
+    <li>Dati relativi a incarichi professionali: per il tempo previsto dalla legge e dal codice deontologico forense.</li>
+    <li>Log tecnici del server: per il tempo strettamente necessario alla sicurezza, di norma non oltre 30 giorni.</li>
+  </ul>
+
+  <h2>5. A chi possono essere comunicati</h2>
+  <p>I dati sono trattati dall'avvocato e possono essere trattati da fornitori tecnici che agiscono come responsabili del
+    trattamento (art. 28 GDPR): il fornitore di hosting del sito e il fornitore del servizio di posta elettronica{% if ai_attiva %}, e Anthropic PBC per l'assistente virtuale{% endif %}.
+    Possono essere comunicati alle autorità quando la legge lo richiede. I dati non vengono venduti né usati per pubblicità.</p>
+
+  <h2>6. Collegamenti a servizi esterni</h2>
+  <p>Il sito contiene collegamenti a WhatsApp (Meta Platforms) e a Google Maps. Questi servizi non vengono caricati
+    nelle pagine: entrano in funzione solo se cliccate il collegamento, e da quel momento si applicano le loro informative.</p>
+
+  <h2>7. Trasferimenti fuori dall'Unione europea</h2>
+  <p>{% if ai_attiva %}L'uso dell'assistente virtuale comporta il trasferimento del testo delle domande negli Stati Uniti, sulla base delle Clausole contrattuali standard approvate dalla Commissione europea o di una decisione di adeguatezza. {% endif %}Se un fornitore tecnico comporta trasferimenti fuori dallo Spazio economico europeo, si adottano le garanzie previste dagli artt. 44 e seguenti del GDPR.</p>
+
+  <h2>8. Cookie</h2>
+  <p>Il sito non usa cookie di profilazione né strumenti di statistica di terze parti. Maggiori dettagli nella <a href="{{ url_for('cookie') }}">cookie policy</a>.</p>
+
+  <h2>9. I vostri diritti</h2>
+  <p>Potete chiedere in qualsiasi momento l'accesso ai dati, la rettifica, la cancellazione, la limitazione del trattamento,
+    la portabilità e opporvi al trattamento basato sul legittimo interesse. Potete revocare il consenso senza effetti sui
+    trattamenti già svolti. Scrivete a <a href="mailto:{{ S.email_privacy }}">{{ S.email_privacy }}</a>.
+    Avete anche il diritto di presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+
+  <h2>10. Conferimento dei dati</h2>
+  <p>Il conferimento dei dati richiesti nel modulo è necessario per ricevere risposta. Non vengono effettuati processi
+    decisionali automatizzati che producono effetti giuridici sugli interessati.</p>
+</div>
+{% endblock %}

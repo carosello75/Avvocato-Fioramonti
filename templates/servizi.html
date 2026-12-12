@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Servizi legali a Roma – {{ S.avvocato }}{% endblock %}
+{% block description %}Diritto civile, penale, risarcimento del danno, diritto di famiglia e successioni: le attività dello studio dell'Avv. Lorenzo Fioramonti a Roma.{% endblock %}
+
+{% block content %}
+<section class="intestazione">
+  <img class="intestazione__palazzo" src="{{ url_for('static', filename='img/palazzo-giustizia.svg') }}" alt="" width="1600" height="640">
+  <div class="contenitore">
+    <h1>I miei servizi</h1>
+    <p>Assistenza giudiziale e stragiudiziale a privati, famiglie e piccole attività, a Roma e online.</p>
+    <nav class="indice" aria-label="Aree di competenza">
+      {% for a in AREE %}<a href="#{{ a.slug }}">{{ a.titolo }}</a>{% endfor %}
+    </nav>
+  </div>
+</section>
+
+<div class="contenitore servizi">
+  {% for a in AREE %}
+  <section class="servizio" id="{{ a.slug }}" aria-labelledby="t-{{ a.slug }}">
+    <h2 id="t-{{ a.slug }}">{{ a.titolo }}</h2>
+    <div class="servizio__corpo">
+      <p class="grande">{{ a.testo }}</p>
+      <ul class="spunte">
+        {% for v in a.voci %}<li>{{ v }}</li>{% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+<section class="sezione sezione--blu">
+  <div class="contenitore invito">
+    <div>
+      <h2>Parliamo della vostra questione</h2>
+      <p>Primo colloquio in studio o online. Prima di iniziare ricevete sempre un preventivo scritto.</p>
+    </div>
+    <div class="azioni">
+      <a class="bottone bottone--oro" href="{{ url_for('contatti') }}">Richiedi una consulenza</a>
+      <a class="bottone bottone--linea" href="tel:{{ S.telefono }}">Chiama {{ S.telefono_visibile }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
