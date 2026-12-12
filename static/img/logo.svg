@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Logo dello Studio Legale Avv. Lorenzo Fioramonti">
+  <defs>
+    <linearGradient id="lg-ottone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F1DDA8"/><stop offset=".35" stop-color="#C9A462"/>
+      <stop offset=".6" stop-color="#9E7838"/><stop offset=".85" stop-color="#D9BB7C"/><stop offset="1" stop-color="#A57C3C"/>
+    </linearGradient>
+    <radialGradient id="lg-fondo" cx=".5" cy=".38" r=".7">
+      <stop offset="0" stop-color="#2B4470"/><stop offset=".6" stop-color="#16294A"/><stop offset="1" stop-color="#0C172B"/>
+    </radialGradient>
+    <path id="lg-alto" d="M62.0 256.0 A194 194 0 0 1 450.0 256.0"/>
+    <path id="lg-basso" d="M42.0 256.0 A214 214 0 0 0 470.0 256.0"/>
+  </defs>
+  <circle cx="256" cy="256" r="252" fill="url(#lg-ottone)"/>
+  <circle cx="256" cy="256" r="238" fill="#13233F"/>
+  <circle cx="256" cy="256" r="231" fill="none" stroke="url(#lg-ottone)" stroke-width="1.5" opacity=".8"/>
+  <circle cx="256" cy="256" r="172" fill="url(#lg-ottone)"/>
+  <circle cx="256" cy="256" r="165" fill="url(#lg-fondo)"/>
+  <text font-family="Spectral, 'Spectral SemiBold', Georgia, serif" font-weight="600" font-size="31" letter-spacing="3.5" fill="url(#lg-ottone)">
+    <textPath href="#lg-alto" startOffset="50%" text-anchor="middle">AVV. LORENZO FIORAMONTI</textPath>
+  </text>
+  <text font-family="Spectral, 'Spectral SemiBold', Georgia, serif" font-weight="600" font-size="27" letter-spacing="6" fill="url(#lg-ottone)">
+    <textPath href="#lg-basso" startOffset="50%" text-anchor="middle">STUDIO LEGALE ROMA</textPath>
+  </text>
+  <path d="M36 247 L41.4 256 L36 265 L30.6 256 Z" fill="url(#lg-ottone)"/>
+  <path d="M476 247 L481.4 256 L476 265 L470.6 256 Z" fill="url(#lg-ottone)"/>
+  
+  <g fill="none" stroke="#EEDDB3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- colonna -->
+    <path d="M241 356 L271 356" stroke-width="5"/>
+    <path d="M233 368 L279 368" stroke-width="6"/>
+    <path d="M245 350 L245 178 M267 350 L267 178" stroke-width="4"/>
+    <path d="M252 344 L252 184 M260 344 L260 184" stroke-width="1.6" opacity=".7"/>
+    <path d="M238 178 L274 178 M236 170 Q256 160 276 170" stroke-width="4"/>
+    <circle cx="256" cy="150" r="7" fill="#EEDDB3" stroke="none"/>
+    <!-- giogo -->
+    <path d="M164 176 Q256 152 348 176" stroke-width="5"/>
+    <!-- catene -->
+    <path d="M164 178 L134 262 M164 178 L194 262 M348 178 L318 262 M348 178 L378 262" stroke-width="1.8"/>
+    <!-- piatti -->
+    <path d="M126 262 Q164 296 202 262 Z" fill="#EEDDB3" stroke-width="2"/>
+    <path d="M310 262 Q348 296 386 262 Z" fill="#EEDDB3" stroke-width="2"/>
+  </g>
+
+</svg>
